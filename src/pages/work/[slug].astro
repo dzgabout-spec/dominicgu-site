@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import Button from '../../components/Button.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+import { site } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const caseStudies = await getCollection('work');
+  return caseStudies.map((caseStudy) => ({
+    params: { slug: caseStudy.id },
+    props: { caseStudy },
+  }));
+}
+
+const { caseStudy } = Astro.props;
+const { title, descriptor, cardDescription, heroImage, comingSoon } = caseStudy.data;
+const { Content } = await render(caseStudy);
+---
+
+<BaseLayout
+  title={`${title} — ${site.name}`}
+  description={cardDescription}
+  path={`/work/${caseStudy.id}`}
+>
+  <article class="gutters py-64 lg:py-96">
+    <div class="column">
+      <a
+        href="/#work"
+        class="inline-block py-4 text-small transition-colors hover:text-terracotta"
+      >
+        ← Back to work
+      </a>
+
+      <header class="mt-48">
+        <h1 class="font-serif text-h1 font-medium">{title}</h1>
+        {descriptor && <p class="mt-16 font-serif text-h3 text-taupe italic">{descriptor}</p>}
+      </header>
+
+      {
+        heroImage && (
+          <ImageSlot
+            src={heroImage}
+            alt={`${title} project`}
+            placeholderLabel="Project image"
+            class="mt-64 aspect-video w-full"
+            priority
+          />
+        )
+      }
+
+      {
+        comingSoon ? (
+          <div class="mt-64 max-w-prose">
+            <p class="font-serif text-h2 lining-nums">{comingSoon}</p>
+            <div class="my-48 h-px w-[80px] bg-terracotta" />
+            <Content />
+          </div>
+        ) : (
+          <div class="case-study-body mt-96">
+            <Content />
+          </div>
+        )
+      }
+
+      <aside class="mt-128 border-t border-cream-dark pt-64">
+        <p class="font-serif text-h2 font-medium">Interested in similar work?</p>
+        <div class="mt-32">
+          <Button href={site.bookingUrl}>Book a fit conversation →</Button>
+        </div>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

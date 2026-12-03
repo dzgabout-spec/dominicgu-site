@@ -1,0 +1,38 @@
+---
+/**
+ * Shows the image at `src` if that file exists in `public/`, otherwise a labelled
+ * color block of the same shape. Drop the real file in and the block disappears.
+ * The parent sets the size and aspect ratio through `class`.
+ */
+import { publicFileExists } from '../utils/publicFile';
+
+interface Props {
+  src: string;
+  alt: string;
+  placeholderLabel: string;
+  class: string;
+  priority?: boolean;
+}
+
+const { src, alt, placeholderLabel, class: className, priority = false } = Astro.props;
+---
+
+{
+  publicFileExists(src) ? (
+    <img
+      src={src}
+      alt={alt}
+      class:list={['object-cover', className]}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+    />
+  ) : (
+    <div
+      role="img"
+      aria-label={`${alt} — placeholder`}
+      class:list={['flex items-center justify-center bg-terracotta/40', className]}
+    >
+      <span class="text-small italic">{placeholderLabel}</span>
+    </div>
+  )
+}

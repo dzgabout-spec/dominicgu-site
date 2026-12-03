@@ -1,0 +1,45 @@
+---
+import ImageSlot from '../ImageSlot.astro';
+import SectionHeader from '../SectionHeader.astro';
+---
+
+<section class="gutters py-96 lg:py-128">
+  <div class="column">
+    <SectionHeader title="The person behind the work" />
+    <div class="grid items-start gap-64 lg:grid-cols-[2fr_3fr]">
+      {/* TODO: add your photo at public/images/portrait-person.jpg (4:5 crop). */}
+      <ImageSlot
+        src="/images/portrait-person.jpg"
+        alt="Portrait of Dominic"
+        placeholderLabel="Portrait"
+        class="aspect-[4/5] w-full"
+      />
+      <div class="max-w-prose space-y-24">
+        <p>
+          I'm a UCLA sophomore studying Philosophy and Cognitive Science. I split my time between
+          Los Angeles and Hong Kong, and I train MMA seriously on the Dynamix MMA pro team in LA,
+          targeting the amateur circuit at 135 lbs as a southpaw.
+        </p>
+        <p class="italic">That context matters for why this works:</p>
+        <p>
+          Discipline isn't a marketing claim; it's how I actually live. Pro team training is ~15
+          hours a week, non-negotiable.
+        </p>
+        <p>
+          I operate well under high-pressure, high-signal conditions. Sparring with professional
+          fighters trains the same pattern recognition that works in strategic client work — read
+          the opponent, make the right call under time pressure, don't overreact to surprise.
+        </p>
+        <p>
+          Time management is already a solved problem. Juggling pro team training, academic load,
+          and client work for international studios in multiple time zones has already stress-tested
+          whatever workflow I bring to your business.
+        </p>
+        <p>
+          I take the work seriously because I take myself seriously. This isn't a side hustle. It's
+          my craft, same way MMA is my craft.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

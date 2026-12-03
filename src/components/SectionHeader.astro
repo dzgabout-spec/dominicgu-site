@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+}
+
+const { title, subtitle } = Astro.props;
+---
+
+<header class="mb-64">
+  <h2 class="font-serif text-h1 font-medium">{title}</h2>
+  {subtitle && <p class="mt-16 max-w-prose font-serif text-h3 text-taupe italic">{subtitle}</p>}
+</header>

@@ -1,0 +1,34 @@
+---
+import { site } from '../../config/site';
+import Button from '../Button.astro';
+import ImageSlot from '../ImageSlot.astro';
+---
+
+<section class="gutters py-96 lg:py-128">
+  <div class="column grid items-center gap-64 lg:grid-cols-[3fr_2fr]">
+    <div>
+      <h1 class="font-serif text-display font-medium">
+        Growth Operator for high-ticket service businesses.
+      </h1>
+      <p class="mt-32 max-w-prose text-body-lg">
+        I help founders of coaching, luxury service, and boutique professional firms build the
+        relationship-based pipelines that actually drive revenue — not the attention metrics that
+        don't.
+      </p>
+      <div class="mt-48">
+        <Button href={site.bookingUrl}>Book a 20-minute fit conversation →</Button>
+      </div>
+      <p class="mt-16 text-small text-taupe italic">
+        Currently accepting 1–2 new engagements per quarter.
+      </p>
+    </div>
+    {/* TODO: add your portrait at public/images/portrait-hero.jpg (4:5 crop). */}
+    <ImageSlot
+      src="/images/portrait-hero.jpg"
+      alt="Portrait of Dominic"
+      placeholderLabel="Portrait"
+      class="aspect-[4/5] w-full"
+      priority
+    />
+  </div>
+</section>

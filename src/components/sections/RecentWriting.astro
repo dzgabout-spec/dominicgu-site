@@ -1,0 +1,59 @@
+---
+import { site } from '../../config/site';
+import SectionHeader from '../SectionHeader.astro';
+
+interface Entry {
+  title: string;
+  date: string;
+  href: string;
+}
+
+// TODO: replace each '#' with the URL of the published piece.
+const entries: Entry[] = [
+  { title: 'The good ship vs. losing ship framework', date: 'Nov 2026', href: '#' },
+  { title: 'Why the obvious frame always loses', date: 'Oct 2026', href: '#' },
+  { title: 'Detecting AI fluff in marketing copy', date: 'Sep 2026', href: '#' },
+  {
+    title: 'Business development or marketing? A positioning question',
+    date: 'Aug 2026',
+    href: '#',
+  },
+];
+---
+
+<section id="writing" class="gutters py-96 lg:py-128">
+  <div class="column">
+    <SectionHeader
+      title="Recent writing"
+      subtitle="Public thinking on growth, positioning, and the craft of marketing high-ticket services."
+    />
+    <ul class="space-y-24">
+      {
+        entries.map(({ title, date, href }) => (
+          <li class="border-cream-dark not-last:border-b not-last:pb-24">
+            <a href={href} class="group flex items-baseline justify-between gap-24">
+              <h3 class="font-serif text-h3 font-medium transition-colors group-hover:text-terracotta">
+                {title}
+                <span
+                  aria-hidden="true"
+                  class="opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+                >
+                  →
+                </span>
+              </h3>
+              <span class="shrink-0 text-small text-taupe">{date}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-48 text-right text-small">
+      <a
+        href={site.substackUrl}
+        class="inline-block py-4 transition-colors hover:text-terracotta"
+      >
+        Full writing archive →
+      </a>
+    </p>
+  </div>
+</section>

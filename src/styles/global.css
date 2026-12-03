@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.js';
+
+/* Remove Tailwind's default scales so only the tokens in tailwind.config.js exist. */
+@theme {
+  --spacing: initial;
+  --color-*: initial;
+  --text-*: initial;
+}
+
+:root {
+  --size-display: 48px;
+  --leading-display: 56px;
+  --size-h1: 36px;
+  --leading-h1: 44px;
+  --size-h2: 28px;
+  --leading-h2: 36px;
+  --size-body-lg: 18px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --size-display: 72px;
+    --leading-display: 80px;
+    --size-h1: 56px;
+    --leading-h1: 64px;
+    --size-h2: 40px;
+    --leading-h2: 48px;
+    --size-body-lg: 20px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-cream font-sans text-body text-charcoal antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-charcoal, #1a1a1a);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Horizontal gutters plus the 1280px centered column, used by every section. */
+  .gutters {
+    @apply px-24 md:px-48 lg:px-96;
+  }
+
+  .column {
+    @apply mx-auto w-full max-w-content;
+  }
+
+  /* Styles the HTML that Astro generates from case study markdown. */
+  .case-study-body {
+    @apply grid gap-y-24 lg:grid-cols-[1fr_2fr] lg:gap-x-64;
+  }
+
+  .case-study-body > * {
+    @apply max-w-prose lg:col-start-2;
+  }
+
+  .case-study-body > h2 {
+    @apply font-serif text-h2 font-medium lg:col-start-1;
+  }
+
+  .case-study-body > h2:not(:first-child) {
+    @apply mt-48;
+  }
+
+  .case-study-body > h2 + p {
+    @apply lg:pt-8;
+  }
+
+  .case-study-body > h2:not(:first-child) + p {
+    @apply lg:mt-48;
+  }
+
+  .case-study-body > p:has(> img) {
+    @apply max-w-none py-24 lg:col-span-2 lg:col-start-1;
+  }
+
+  .case-study-body img {
+    @apply w-full;
+  }
+
+  .case-study-body strong {
+    @apply font-semibold;
+  }
+
+  .case-study-body a {
+    @apply underline underline-offset-4 hover:text-terracotta;
+  }
+}

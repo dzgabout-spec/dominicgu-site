@@ -1,0 +1,42 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+
+const principles = [
+  {
+    title: 'Growth is downstream of positioning.',
+    body: 'Before any channel work, we clarify what you actually sell and why the right buyer should choose you over the alternatives.',
+  },
+  {
+    title: 'Relationships are fungible currency.',
+    body: 'Partnerships, referrals, and warm introductions outperform cold acquisition for high-ticket services. Most of the work is engineering the system that produces them.',
+  },
+  {
+    title: 'Attention is cheap; attribution is everything.',
+    body: "Every engagement includes explicit timelines, kill criteria, and measurement discipline. If it can't be attributed, it can't be optimized.",
+  },
+];
+---
+
+<section id="approach" class="gutters py-96 lg:py-128">
+  <div class="column">
+    <SectionHeader title="How I work" subtitle="Three principles that shape every engagement." />
+    <ol class="space-y-64">
+      {
+        principles.map(({ title, body }, index) => (
+          <li class="grid gap-16 md:grid-cols-[160px_1fr] md:gap-48">
+            <span
+              aria-hidden="true"
+              class="font-serif text-display font-medium text-terracotta lining-nums"
+            >
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            <div class="max-w-prose md:pt-16">
+              <h3 class="font-serif text-h3 font-medium">{title}</h3>
+              <p class="mt-8">{body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { site } from '../../config/site';
+import Button from '../Button.astro';
+import SectionHeader from '../SectionHeader.astro';
+---
+
+<section id="contact" class="gutters py-96 lg:py-128">
+  <div class="column">
+    <SectionHeader title="Working together" />
+    <div class="max-w-prose space-y-24">
+      <p>
+        Engagements typically start with a 20-minute fit conversation. If there's alignment, I'll
+        send a written proposal within 48 hours covering scope, timeline, pricing, and expected
+        outcomes.
+      </p>
+      <p>
+        Project-based engagements start at $5,000. Monthly retainers start at $2,500. Most
+        engagements include commission structure on attributable revenue where applicable.
+      </p>
+    </div>
+    <div class="mt-48 flex flex-col items-start gap-24 md:flex-row md:items-center md:gap-32">
+      <Button href={site.bookingUrl}>Book a fit conversation →</Button>
+      <a href={site.emailHref} class="py-4 transition-colors hover:text-terracotta">
+        Or email directly: {site.email}
+      </a>
+    </div>
+  </div>
+</section>

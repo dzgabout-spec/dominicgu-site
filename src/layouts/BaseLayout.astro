@@ -1,0 +1,74 @@
+---
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-400-italic.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-400-italic.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/global.css';
+import serifFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import sansFont from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/sections/Footer.astro';
+import { site } from '../config/site';
+import { publicFileExists } from '../utils/publicFile';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path of this page, for example `/work/atara-mulan`. Used for the canonical URL. */
+  path: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, noindex = false } = Astro.props;
+
+const canonicalUrl = new URL(path, site.url).href;
+const shareImagePath = '/images/og-image.jpg';
+const shareImageUrl = publicFileExists(shareImagePath)
+  ? new URL(shareImagePath, site.url).href
+  : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {shareImageUrl && <meta property="og:image" content={shareImageUrl} />}
+
+    <meta name="twitter:card" content={shareImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {shareImageUrl && <meta name="twitter:image" content={shareImageUrl} />}
+
+    <meta name="theme-color" content="#F5F2EC" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={serifFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sansFont} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-16 focus:left-16 focus:z-20 focus:bg-cream focus:p-16"
+    >
+      Skip to content
+    </a>
+    <Nav />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

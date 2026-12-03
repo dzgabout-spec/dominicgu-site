@@ -1,0 +1,37 @@
+---
+import { site } from '../../config/site';
+
+const links = [
+  { label: 'LinkedIn', href: site.linkedinUrl },
+  { label: 'Substack', href: site.substackUrl },
+  { label: 'Instagram', href: site.instagramUrl },
+  { label: site.email, href: site.emailHref },
+];
+---
+
+<footer class="gutters py-128">
+  <div class="column flex flex-col items-center text-center">
+    <p class="font-serif text-h3 tracking-caps uppercase">{site.name}</p>
+    <div class="mt-32 h-px w-[120px] bg-terracotta"></div>
+    <ul class="mt-32 flex flex-wrap justify-center text-small">
+      {
+        links.map(({ label, href }, index) => (
+          <li class="last:w-full md:last:w-auto">
+            {index > 0 && (
+              <span
+                aria-hidden="true"
+                class:list={['px-8', index === links.length - 1 && 'hidden md:inline']}
+              >
+                ·
+              </span>
+            )}
+            <a href={href} class="inline-block py-4 transition-colors hover:text-terracotta">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-32 text-micro text-taupe italic">Los Angeles · Hong Kong</p>
+  </div>
+</footer>

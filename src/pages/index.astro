@@ -1,16 +1,23 @@
 ---
+import Hero from '../components/sections/Hero.astro';
+import HowIWork from '../components/sections/HowIWork.astro';
+import PersonBehindTheWork from '../components/sections/PersonBehindTheWork.astro';
+import RecentWriting from '../components/sections/RecentWriting.astro';
+import Reframe from '../components/sections/Reframe.astro';
+import SelectedWork from '../components/sections/SelectedWork.astro';
+import WhoThisIsFor from '../components/sections/WhoThisIsFor.astro';
+import WorkingTogether from '../components/sections/WorkingTogether.astro';
+import { site } from '../config/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={site.title} description={site.description} path="/">
+  <Hero />
+  <Reframe />
+  <WhoThisIsFor />
+  <SelectedWork />
+  <HowIWork />
+  <PersonBehindTheWork />
+  <RecentWriting />
+  <WorkingTogether />
+</BaseLayout>
