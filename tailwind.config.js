@@ -13,8 +13,9 @@ export default {
       current: 'currentColor',
       cream: { DEFAULT: '#F5F2EC', dark: '#EBE6DC' },
       charcoal: '#1A1A1A',
-      terracotta: '#B8623A',
-      taupe: '#8B7355',
+      // `small` shades are for text under 24px, where the main shades miss WCAG AA contrast on cream.
+      terracotta: { DEFAULT: '#B8623A', small: '#A85832' },
+      taupe: { DEFAULT: '#8B7355', small: '#806A4E' },
     },
     fontFamily: {
       serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
